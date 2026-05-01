@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isEmailVerified() && request.auth.token.email == 'persnal.ak.ios@gmail.com';
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Projects
+    match /projects/{projectId} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidId(projectId);
+    }
+
+    // Experience
+    match /experience/{expId} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidId(expId);
+    }
+
+    // Skills
+    match /skills/{skillId} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidId(skillId);
+    }
+
+    // Profile
+    match /profile/{profileId} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidId(profileId);
+    }
+
+    // Messages
+    match /messages/{msgId} {
+      allow create: if true;
+      allow read, delete: if isAdmin();
+    }
+  }
+}

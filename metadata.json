@@ -1,0 +1,13 @@
+{
+  "name": "Ahmad Khan - Portfolio & CMS",
+  "description": "A premium, high-end digital presence for Ahmad Khan, featuring a CMS for managing technical projects, work experience, and professional skills.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "Firebase CMS",
+    "Framer Motion Animations",
+    "Responsive Design"
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "entities": {
+    "project": {
+      "title": "Project",
+      "description": "Details about a professional project",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "techStack": { "type": "array", "items": { "type": "string" } },
+        "githubLink": { "type": "string" },
+        "liveLink": { "type": "string" },
+        "order": { "type": "number" }
+      },
+      "required": ["title", "description", "order"]
+    },
+    "experience": {
+      "title": "Experience",
+      "description": "Professional work history entry",
+      "type": "object",
+      "properties": {
+        "company": { "type": "string" },
+        "role": { "type": "string" },
+        "duration": { "type": "string" },
+        "description": { "type": "array", "items": { "type": "string" } },
+        "order": { "type": "number" }
+      },
+      "required": ["company", "role", "duration", "order"]
+    },
+    "skill": {
+      "title": "Skill",
+      "description": "Professional skills and proficiency",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string" },
+        "name": { "type": "string" },
+        "proficiency": { "type": "number" },
+        "order": { "type": "number" }
+      },
+      "required": ["category", "name", "proficiency", "order"]
+    },
+    "profile": {
+      "title": "Profile",
+      "description": "Personal profile information",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "tagline": { "type": "string" },
+        "bio": { "type": "string" },
+        "portraitUrl": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "location": { "type": "string" },
+        "whatsapp": { "type": "string" }
+      }
+    },
+    "message": {
+      "title": "Message",
+      "description": "Contact form submissions",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "subject": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["name", "email", "content"]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": "project",
+      "description": "Collection of demo projects"
+    },
+    "/experience/{expId}": {
+      "schema": "experience",
+      "description": "Work history items"
+    },
+    "/skills/{skillId}": {
+      "schema": "skill",
+      "description": "List of professional skills"
+    },
+    "/profile/main": {
+      "schema": "profile",
+      "description": "Global profile configuration"
+    },
+    "/messages/{msgId}": {
+      "schema": "message",
+      "description": "Visitor inquiries"
+    }
+  }
+}
